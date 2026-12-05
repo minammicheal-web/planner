@@ -120,14 +120,14 @@ final class Reminders {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
-        NotificationChannel r = new NotificationChannel(CH_REMIND, "Task reminders", NotificationManager.IMPORTANCE_HIGH);
-        r.setDescription("Tasks starting or due today");
+        NotificationChannel r = new NotificationChannel(CH_REMIND, MKLang.L(c, "Task reminders", "تذكيرات المهام"), NotificationManager.IMPORTANCE_HIGH);
+        r.setDescription(MKLang.L(c, "Tasks starting or due today", "مهام بتبدأ أو ميعادها النهارده"));
         nm.createNotificationChannel(r);
 
         Uri sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
         if (sound == null) sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-        NotificationChannel al = new NotificationChannel(CH_ALARM, "Planner alarms", NotificationManager.IMPORTANCE_HIGH);
-        al.setDescription("Alarms set in Planner");
+        NotificationChannel al = new NotificationChannel(CH_ALARM, MKLang.L(c, "Planner alarms", "منبّهات Planner"), NotificationManager.IMPORTANCE_HIGH);
+        al.setDescription(MKLang.L(c, "Alarms set in Planner", "منبّهات اتظبطت في Planner"));
         AudioAttributes attrs = new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)

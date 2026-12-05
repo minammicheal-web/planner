@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <title>Planner</title>
+<script id="mkar-boot">(function(){var a='planner',l='';try{l=localStorage.getItem(a+'-lang')||''}catch(e){}if(!l)l=/^ar/i.test(navigator.language||'')?'ar':'en';var r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr'})();</script>
 <style>
 :root{
   --bg:#f1f4f9;--card:#fff;--text:#0a1a33;--muted:#55647c;--line:#e0e6ef;
@@ -278,6 +279,7 @@ label.of input{min-height:54px;padding:0 16px;font-size:16px;box-sizing:border-b
 .btn.ghost{background:var(--soft);color:var(--accent)}
 :root{--rc:rgba(13,59,140,.3)}:root[data-theme=dark]{--rc:rgba(141,184,255,.3)}
 .dv-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.dv-ics{display:flex;gap:8px;flex:none}.dv-pen,.dv-bin{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--soft);color:var(--accent);cursor:pointer}.dv-bin{color:var(--danger,#dc2626)}.dv-pen:active,.dv-bin:active{transform:scale(.92)}.dv-b .line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.dv-b .line span{color:var(--muted)}.dv-note{white-space:pre-wrap;padding:8px 0}
+[dir=rtl] .gwrap{direction:ltr}
 </style>
 <script id="mk-cfg">window.MKCFG={hideBar:false,bar:{max:4,key:'planner',isMore:()=>!!(window.__app&&__app.isMore&&__app.isMore())},find:{go:k=>__app.go(k),screens:()=>__app.screens()},/*mkx*/you:{after:'.ms[data-ms=theme]',label:'Wallpaper colours',hint:'Use the colours of your wallpaper (Material You)'},store:'planner.v1',reload:()=>__app.mk.reload(),/*mkx-end*/icons:{"home": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>", "tasks": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>", "gantt": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/></svg>", "res": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\"/><path d=\"M14 6a6 6 0 0 1 6 6v3\"/><path d=\"M4 15v-3a6 6 0 0 1 6-6\"/><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\"/></svg>", "reports": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/></svg>", "project": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg>"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#dlg',cls:'show',panel:'#dlgbox',kind:'dialog'}],
  menus:[{sel:'#msmenu',mask:'#msmask'}],view:'#view',title:'#title',dotSel:'.dot',gear:'#gear',hbtns:'#back,#mkxSearch',autoDate:false,
@@ -1597,6 +1599,638 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
 })();
 </script>
 <!-- mki:end -->
+<script id="mkar-cfg">window.MKAR_CFG={app:'planner',before:'.ms[data-ms=theme]',wrap:''};window.MKAR_DICT=`Apply this|طبّق ده
+% Complete|% الإنجاز
+% complete|% منجز
+% done,|% خلص،
+% expected|% المتوقع
+% from|% من
+% should be done by today.|% المفروض يكون خلص النهارده.
+). Tasks:|). المهام:
++ Add predecessor|+ إضافة مهمة سابقة
++ Assign resource|+ تعيين مورد
++ Add|+ إضافة
+, after its deadline|، بعد آخر ميعاد ليها
+, cost|، التكلفة
+. Baseline finish|. نهاية خط الأساس
+. Move the due date, add people to the critical tasks, allow more overtime above, or overlap tasks (start-to-start links).|. حرّك ميعاد التسليم، أو ضيف ناس للمهام الحرجة، أو اسمح بوقت إضافي أكتر فوق، أو داخل المهام في بعض (روابط بداية-لبداية).
+. Now|. دلوقتي
+/h · max|/س · أقصى
+1 hour|ساعة
+2 hours|ساعتين
+3 hours|3 ساعات
+4 hours|4 ساعات
+6 hours|6 ساعات
+8 hours|8 ساعات
+: over|: زيادة
+Level resources automatically|وزّع الموارد تلقائيًا
+Public holidays only (skip observances)|الإجازات الرسمية بس (من غير المناسبات)
+Remind me of tasks starting or due|فكّرني بالمهام اللي بتبدأ أو ميعادها
+Update automatically while the app is open|حدّث تلقائيًا والتطبيق مفتوح
+Critical path|المسار الحرج
+Get updates|هات التحديثات
+Sync from Google Calendar|زامن من تقويم جوجل
+Sync now|زامن دلوقتي
+Account|الحساب
+Actual cost (AC)|التكلفة الفعلية (AC)
+Add day off|إضافة يوم إجازة
+Add people and materials in the Resources tab first.|ضيف الناس والخامات في تبويب الموارد الأول.
+Add resource|إضافة مورد
+Add resources in the Resources tab first|ضيف موارد في تبويب الموارد الأول
+Add subtask|إضافة مهمة فرعية
+Add task below|إضافة مهمة تحت
+Add task|إضافة مهمة
+Add tasks first.|ضيف مهام الأول.
+Add tasks to see reports.|ضيف مهام عشان تشوف التقارير.
+Add your ClickUp token in Settings first.|ضيف توكن ClickUp في الإعدادات الأول.
+Add your ClickUp token in Settings first|ضيف توكن ClickUp في الإعدادات الأول
+Algeria|الجزائر
+All its tasks and resources are removed from this phone. ClickUp tasks stay in ClickUp.|كل مهامه وموارده هتتشال من الموبايل ده. مهام ClickUp هتفضل في ClickUp.
+All its tasks and resources are removed from this phone.|كل مهامه وموارده هتتشال من الموبايل ده.
+All tasks (outline)|كل المهام (الهيكل)
+All weekend days|كل أيام الويك إند
+Already at the top level|هي أصلاً في المستوى الأعلى
+Already first in its group|هي أصلاً الأولى في مجموعتها
+Already last in its group|هي أصلاً الأخيرة في مجموعتها
+Appearance|الشكل
+Applied — new finish|اتطبّق — النهاية الجديدة
+Arabic|العربي
+Assign resources with rates to see costs.|عيّن موارد بأسعارها عشان تشوف التكاليف.
+Assigned|متعيّن
+Authorization|التصريح
+Auto|تلقائي
+Back up now|اعمل نسخة دلوقتي
+Back up|نسخة احتياطية
+Backs up all projects to a “Planner Backups” folder in your Drive every day.|بيعمل نسخة من كل المشاريع في فولدر “Planner Backups” في Drive كل يوم.
+Bahrain|البحرين
+Baseline finish|نهاية خط الأساس
+Baseline saved|خط الأساس اتحفظ
+Baseline start|بداية خط الأساس
+Baseline|خط الأساس
+Behind: about|متأخر: حوالي
+Behind|متأخر
+Blank project|مشروع فاضي
+Budget at completion|الميزانية عند الإنجاز
+Budget|الميزانية
+Bus engineering change (18 tasks, 7 resources)|تغيير هندسي أتوبيس (18 مهمة، 7 موارد)
+Cancel|إلغاء
+Checked|متعلّم
+China|الصين
+Choose a ClickUp list|اختار ليستة ClickUp
+Choose a country to add its official holidays from Google Calendar as days off.|اختار دولة عشان تضيف إجازاتها الرسمية من تقويم جوجل كأيام إجازة.
+Choose a date|اختار تاريخ
+Choose a list|اختار ليستة
+Choose a time|اختار وقت
+Choose the bar buttons|اختار أزرار الشريط
+Choose the due date above to see what it takes to make it.|اختار ميعاد التسليم فوق عشان تشوف محتاج إيه عشان تلحقه.
+Clear the baseline?|تمسح خط الأساس؟
+Clear|مسح
+ClickUp did not return a task id|ClickUp مرجّعش رقم مهمة
+ClickUp error|خطأ من ClickUp
+ClickUp is the source: new, changed and deleted tasks there update this project. Edits to synced tasks here are replaced on the next sync|ClickUp هو المصدر: المهام الجديدة واللي اتغيّرت واللي اتمسحت هناك بتحدّث المشروع ده. تعديلاتك هنا على المهام المتزامنة هتتستبدل في المزامنة الجاية
+ClickUp link received — tap Import|لينك ClickUp وصل — دوس استيراد
+ClickUp project|مشروع ClickUp
+ClickUp task|مهمة ClickUp
+ClickUp user|مستخدم ClickUp
+Close|إغلاق
+Collapse|اقفل
+Confirm|تأكيد
+Connect Google Drive|اربط Google Drive
+Connected to|مربوط بـ
+Connected|مربوط
+Copy the link of a ClickUp list, folder, space or task and paste it here. Tasks, dates, subtasks, dependencies and assignees come in, and the project keeps updating from ClickUp. In the ClickUp app you can also tap Share → Planner.|انسخ لينك ليستة أو فولدر أو space أو مهمة في ClickUp والزقه هنا. المهام والتواريخ والمهام الفرعية والروابط والمسؤولين بيتنقلوا، والمشروع بيفضل يتحدّث من ClickUp. ومن تطبيق ClickUp تقدر كمان تدوس مشاركة ← Planner.
+Cost (CPI)|التكلفة (CPI)
+Cost (budget item)|تكلفة (بند ميزانية)
+Cost by resource|التكلفة حسب المورد
+Cost per unit|تكلفة الوحدة
+Cost resource|مورد تكلفة
+Cost ·|التكلفة ·
+Cost|التكلفة
+Could not open that list:|مقدرتش أفتح الليستة دي:
+Could not read the list:|مقدرتش أقرا الليستة:
+Could not save the file|مقدرتش أحفظ الملف
+Could not save|مقدرتش أحفظ
+Could not sync:|مقدرتش أزامن:
+Country|الدولة
+Create a project to plan tasks, people and costs.|اعمل مشروع عشان تخطط المهام والناس والتكاليف.
+Create project|اعمل المشروع
+Critical tasks open|مهام حرجة مفتوحة
+Critical|حرجة
+Currency|العملة
+Customer support — report a problem or suggest an idea|خدمة العملاء — بلّغ عن مشكلة أو اقترح فكرة
+Customer support|خدمة العملاء
+Dark|داكن
+Light|فاتح
+Follow device|زي الموبايل
+Data|البيانات
+Dates|التواريخ
+Date|التاريخ
+Day off added|يوم الإجازة اتضاف
+Days|أيام
+Deadline|آخر ميعاد
+Delayed|متأخرة
+Delete project|احذف المشروع
+Delete this project|احذف المشروع ده
+Delete this task and its|احذف المهمة دي و
+Delete “|حذف “
+Delete|حذف
+Deleted|اتحذف
+Disconnect|افصل
+Done|خلصت
+Downloaded|اتنزّل
+Due date cleared|ميعاد التسليم اتمسح
+Due date saved|ميعاد التسليم اتحفظ
+Due in 14 days|ميعادها خلال 14 يوم
+Due|ميعادها
+Duplicated|اتكرّرت
+Duplicate|تكرار
+Duration (days)|المدة (أيام)
+Duration|المدة
+Earned value (EV)|القيمة المكتسبة (EV)
+Earned value|القيمة المكتسبة
+Edit resource|تعديل المورد
+Edit task|تعديل المهمة
+Egypt|مصر
+English|الإنجليزي
+Erase all projects on this phone?|تمسح كل المشاريع من الموبايل ده؟
+Erase all|امسح الكل
+Erased|اتمسح
+Estimates: overtime and weekend days apply to the whole team’s calendar. Applied changes show in the Gantt and can be removed in the Project tab.|تقديرات: الوقت الإضافي وأيام الويك إند بتتطبق على تقويم الفريق كله. التغييرات اللي اتطبقت بتظهر في الجانت وممكن تتشال من تبويب المشروع.
+Even with|حتى مع
+Everyone is already assigned|كله متعيّن أصلاً
+Everything is stored on this phone only.|كل حاجة متخزنة على الموبايل ده بس.
+Expand|افتح
+Export CSV|تصدير CSV
+Export|تصدير
+Extra hours|ساعات إضافية
+Extra pay at|أجر إضافي بنسبة
+Extra working days|أيام شغل إضافية
+Finish on time for|خلّص في الميعاد لـ
+Finish on time|خلّص في الميعاد
+Finish variance (days)|فرق النهاية (أيام)
+Finishes after your due date (|بيخلص بعد ميعاد التسليم (
+Finishes|بيخلص
+Finish|النهاية
+Fixed cost (|تكلفة ثابتة (
+Fixed costs|تكاليف ثابتة
+Folder|فولدر
+France|فرنسا
+From Google Calendar · updated|من تقويم جوجل · اتحدّث
+From Planner —|من Planner —
+Gantt|جانت
+Germany|ألمانيا
+Give the project a name|اكتب اسم للمشروع
+Give the resource a name|اكتب اسم للمورد
+Give the task a name|اكتب اسم للمهمة
+Google Calendar answered|تقويم جوجل رد
+Google Drive backup|نسخة Google Drive
+Google Drive connected|Google Drive اتربط
+High|عالية
+Hold a project for more options|اضغط مطوّل على مشروع عشان اختيارات أكتر
+Holidays & days off|الإجازات والأيام الأجازة
+Home|الرئيسية
+Import from ClickUp|استيراد من ClickUp
+Import from a ClickUp link|استيراد من لينك ClickUp
+Imported from ClickUp|اتستورد من ClickUp
+Importing from ClickUp|بيستورد من ClickUp
+Imported|اتستورد
+Import|استيراد
+In ClickUp: your avatar → Settings → Apps → API Token → Generate, then copy it here. It stays on this phone.|في ClickUp: صورتك ← Settings ← Apps ← API Token ← Generate، وبعدين انسخه هنا. بيفضل على الموبايل ده.
+In progress|شغالة
+Indent →|إزاحة لجوه ←
+Indented|اتزاحت لجوه
+India|الهند
+Iraq|العراق
+It is removed from every task it is assigned to.|هيتشال من كل مهمة متعيّن فيها.
+Italy|إيطاليا
+Jordan|الأردن
+Keep at least one working day|خلّي يوم شغل واحد على الأقل
+Kuwait|الكويت
+Last automatic sync failed:|آخر مزامنة تلقائية فشلت:
+Last backup|آخر نسخة
+Last edited|آخر تعديل
+Last sync|آخر مزامنة
+Late & behind|متأخرة ومتأخر فيها
+Late / behind|متأخرة / متأخر فيها
+Late|متأخرة
+Lebanon|لبنان
+Leveling off|التوزيع مقفول
+Leveling on|التوزيع شغال
+Link a ClickUp list. Tasks go there with dates, estimates, subtasks, dependencies and assignees.|اربط ليستة ClickUp. المهام بتروح هناك بتواريخها وتقديراتها ومهامها الفرعية وروابطها والمسؤولين عنها.
+Linked list|الليستة المربوطة
+Linked to ClickUp task|مربوطة بمهمة ClickUp
+Linked to “|مربوطة بـ “
+Links|الروابط
+Link|ربط
+List|ليستة
+Loading your lists…|بيحمّل الليستات…
+Low|منخفضة
+Lower units, move tasks, add people, or turn on “Level resources” in the Project tab.|قلّل النسبة، أو حرّك مهام، أو ضيف ناس، أو شغّل “توزيع الموارد” في تبويب المشروع.
+Manual task: choose a start date, or switch to Auto.|مهمة يدوي: اختار تاريخ بداية، أو حوّلها لتلقائي.
+Manual|يدوي
+Materials|خامات
+Material|خامة
+May|مايو
+Milestone · WBS|مَعلم · WBS
+Milestones reached|معالم اتحققت
+Milestones|المعالم
+Milestone|مَعلم
+Misses deadline|بتفوّت آخر ميعاد
+Monday – Friday|الاتنين – الجمعة
+Months|شهور
+More|المزيد
+Morocco|المغرب
+Most overtime a day|أقصى وقت إضافي في اليوم
+Moved|اتنقلت
+Name|الاسم
+Names in|الأسامي بـ
+New finish|النهاية الجديدة
+New project|مشروع جديد
+New resource|مورد جديد
+New task|مهمة جديدة
+No ClickUp link in what you shared|مفيش لينك ClickUp في اللي شاركته
+No connection to ClickUp. Check your internet.|مفيش اتصال بـ ClickUp. اتأكد من النت.
+No date|من غير تاريخ
+No lists found in your ClickUp workspace.|ملقيتش ليستات في مساحة شغل ClickUp بتاعتك.
+No open milestones.|مفيش معالم مفتوحة.
+No other tasks to link to|مفيش مهام تانية تتربط بيها
+No predecessors: starts at the project start, or on its own start date.|مفيش مهام سابقة: بتبدأ مع بداية المشروع، أو في تاريخ بدايتها.
+No project yet|لسه مفيش مشروع
+No resources yet|لسه مفيش موارد
+No tasks match.|مفيش مهام مطابقة.
+No tasks yet. Tap + Add.|لسه مفيش مهام. دوس + إضافة.
+No tasks yet|لسه مفيش مهام
+No upcoming days off.|مفيش أيام إجازة جاية.
+Nobody assigned.|محدش متعيّن.
+None|ولا حاجة
+No|لا
+Normal|عادية
+Not done|مخلصتش
+Not started|مبدأتش
+Not synced yet.|لسه متزامنتش.
+Not yet|لسه
+Notes|ملاحظات
+Nothing above to indent under|مفيش حاجة فوق تتزاح تحتها
+Nothing is deleted in ClickUp.|مفيش حاجة هتتمسح في ClickUp.
+Nothing late 👍|مفيش حاجة متأخرة 👍
+Nothing to paste — copy the ClickUp link first|مفيش حاجة تتلزق — انسخ لينك ClickUp الأول
+Notifications are working.|الإشعارات شغالة.
+Official holidays removed|الإجازات الرسمية اتشالت
+Official holidays|الإجازات الرسمية
+Oman|عُمان
+On time: finishes|في الميعاد: بيخلص
+One notification on each day something starts or is due, across all projects.|إشعار واحد في كل يوم فيه حاجة بتبدأ أو ميعادها، في كل المشاريع.
+Open Settings|افتح الإعدادات
+Open the CSV in Excel. The project file can be imported on another phone from Settings.|افتح الـ CSV في Excel. ملف المشروع ممكن يتستورد على موبايل تاني من الإعدادات.
+Opened|اتفتح
+Open|افتح
+Outdented|اتزاحت لبرّه
+Outline|الهيكل
+Overall progress ·|الإنجاز الكلي ·
+Overall progress|الإنجاز الكلي
+Overbooked|محمّل زيادة
+Overtime removed|الوقت الإضافي اتشال
+Overtime|وقت إضافي
+Paste a ClickUp link to a list, folder, space or task|الزق لينك ClickUp لليستة أو فولدر أو space أو مهمة
+Paste a list link or its number|الزق لينك الليستة أو رقمها
+Paste|لزق
+Pick a date|اختار تاريخ
+Plan overtime & weekends ›|خطّط الوقت الإضافي والويك إند ›
+Plan overtime & weekends|خطّط الوقت الإضافي والويك إند
+Plan your first project|خطّط أول مشروع
+Planned value (PV)|القيمة المخططة (PV)
+Planner · today|Planner · النهارده
+Predecessors push it past|المهام السابقة بتأخّرها بعد
+Predecessors|المهام السابقة
+Priority|الأولوية
+Progress|الإنجاز
+Project created|المشروع اتعمل
+Project deleted|المشروع اتحذف
+Project file|ملف المشروع
+Project finish|نهاية المشروع
+Project name|اسم المشروع
+Project start|بداية المشروع
+Projects|المشاريع
+Project|المشروع
+Qatar|قطر
+Qty|الكمية
+Reading|بيقرا
+Reminders|التذكيرات
+Remove overtime|شيل الوقت الإضافي
+Rename project|غيّر اسم المشروع
+Renamed|الاسم اتغيّر
+Rename|غيّر الاسم
+Replace everything on this phone with this backup?|تستبدل كل حاجة على الموبايل ده بالنسخة دي؟
+Replace the saved baseline?|تستبدل خط الأساس المحفوظ؟
+Replace|استبدال
+Reports|التقارير
+Resource added|المورد اتضاف
+Resources|الموارد
+Resource|المورد
+Restore / import|استرجاع / استيراد
+Restored|اترجعت
+Restore|استرجاع
+Saturday – Thursday|السبت – الخميس
+Saudi Arabia|السعودية
+Save task|احفظ المهمة
+Saved to|اتحفظ في
+Saved|اتحفظ
+Save|حفظ
+Schedule (SPI)|الجدول (SPI)
+Scheduled finish|النهاية المجدولة
+Scheduling|الجدولة
+Search|بحث
+Sections|الأقسام
+Back|رجوع
+See overtime & weekend options ›|شوف اختيارات الوقت الإضافي والويك إند ›
+See overtime &amp; weekend options|شوف اختيارات الوقت الإضافي والويك إند
+Select date|اختار التاريخ
+Select time|اختار الوقت
+Send a test notification|ابعت إشعار تجربة
+Send creates new tasks and updates linked ones. Get updates marks tasks done when closed in ClickUp and adds tasks created there.|"ابعت" بيعمل مهام جديدة ويحدّث المربوطة. "هات التحديثات" بيعلّم المهام خلصت لما تتقفل في ClickUp ويضيف المهام اللي اتعملت هناك.
+Send my changes|ابعت تعديلاتي
+Send this plan to ClickUp so your team can follow it, and pull progress back. First add your ClickUp token in Settings.|ابعت الخطة دي لـ ClickUp عشان فريقك يتابعها، واسحب الإنجاز تاني. الأول ضيف توكن ClickUp في الإعدادات.
+Send to ClickUp|ابعت لـ ClickUp
+Set a baseline in the Project tab to see variance and earned value.|حدّد خط أساس في تبويب المشروع عشان تشوف الفرق والقيمة المكتسبة.
+Set baseline|حدّد خط الأساس
+Settings|الإعدادات
+Should be finished by now.|المفروض تكون خلصت دلوقتي.
+Show|اعرض
+Slack (days)|السماح (أيام)
+Some links form a loop, so part of the plan can't be scheduled. Open the tasks and remove one link.|فيه روابط عاملة دايرة، فجزء من الخطة مش هينفع يتجدول. افتح المهام وشيل رابط.
+Someone here is booked over their max units on some of these days.|فيه حد هنا محمّل أكتر من طاقته في بعض الأيام دي.
+Space|Space
+Spain|إسبانيا
+Start date|تاريخ البداية
+Start from the bus engineering-change template|ابدأ من قالب التغيير الهندسي للأتوبيس
+Start from|ابدأ من
+Start no earlier than|متبدأش قبل
+Start now|ابدأ دلوقتي
+Starts before “|بتبدأ قبل “
+Starts|بتبدأ
+Start|البداية
+Status|الحالة
+Stop syncing from ClickUp?|توقف المزامنة من ClickUp؟
+Stop syncing|وقّف المزامنة
+Stop|وقّف
+Summary task: dates, progress and cost come from its subtasks.|مهمة ملخّصة: تواريخها وإنجازها وتكلفتها جاية من مهامها الفرعية.
+Summary task|مهمة ملخّصة
+Summary|ملخّص
+Sunday – Thursday|الأحد – الخميس
+Support|الدعم
+Sync from link|زامن من لينك
+Synced from ClickUp — changes made there replace edits here on the next sync.|متزامنة من ClickUp — التغييرات هناك بتستبدل تعديلاتك هنا في المزامنة الجاية.
+Synced from|متزامنة من
+Syncing with Google Calendar…|بيزامن مع تقويم جوجل…
+Tap + Add to add the people, materials and budgets this project uses. Assign them to tasks to get costs and workload.|دوس + إضافة عشان تضيف الناس والخامات والميزانيات اللي المشروع بيستخدمها. عيّنهم للمهام عشان تطلع التكاليف وحِمل الشغل.
+Tap + Add to create the first task. Add people in Resources to assign them.|دوس + إضافة عشان تعمل أول مهمة. ضيف ناس في الموارد عشان تعيّنهم.
+Task added|المهمة اتضافت
+Task table|جدول المهام
+Tasks (CSV)|المهام (CSV)
+Tasks in ClickUp|المهام في ClickUp
+Tasks, Gantt chart, dependencies, people, costs and baselines — like Microsoft Project, on your phone.|مهام، وجانت، وروابط، وناس، وتكاليف، وخطوط أساس — زي Microsoft Project، على موبايلك.
+Tasks|المهام
+Task|المهمة
+Test connection|جرّب الاتصال
+Test notification in 3 seconds|إشعار تجربة بعد 3 ثواني
+That doesn't look like a ClickUp link|ده مش شكل لينك ClickUp
+That file is not a Planner backup|الملف ده مش نسخة من Planner
+That kind of ClickUp link isn't supported|النوع ده من لينكات ClickUp مش مدعوم
+The due date has already passed.|ميعاد التسليم عدّى خلاص.
+The project needs a name|المشروع محتاج اسم
+Theme|المظهر
+These links create a loop. Remove one.|الروابط دي عاملة دايرة. شيل واحد.
+This already counts the overtime and extra days you applied. Remove them in the Project tab if they're no longer needed.|ده حاسب الوقت الإضافي والأيام الزيادة اللي طبّقتها. شيلهم من تبويب المشروع لو مبقاش محتاجهم.
+This cannot be undone. Back up first if you may need them.|ده مينفعش يترجع. اعمل نسخة الأول لو ممكن تحتاجهم.
+This view is on the whole workspace (Everything). Open a list, folder or space in ClickUp and copy its link instead.|العرض ده على مساحة الشغل كلها (Everything). افتح ليستة أو فولدر أو space في ClickUp وانسخ اللينك بتاعها بداله.
+This week|الأسبوع ده
+Today|النهارده
+Total cost|التكلفة الكلية
+Type|النوع
+United Arab Emirates|الإمارات
+United Kingdom|بريطانيا
+United States|أمريكا
+Units %|النسبة %
+Unlink list|فك ربط الليستة
+Unlink the ClickUp list?|تفك ربط ليستة ClickUp؟
+Unlink|فك الربط
+Untitled|من غير اسم
+Up to date with ClickUp|متحدّث مع ClickUp
+Upcoming milestones|المعالم الجاية
+Update baseline|حدّث خط الأساس
+Urgent|عاجلة
+Week of|أسبوع
+Weekend work|شغل الويك إند
+Weekly workload (hours)|حِمل الشغل الأسبوعي (ساعات)
+Weeks|أسابيع
+Whole project|المشروع كله
+Work (people)|شغل (ناس)
+Working calendar|تقويم الشغل
+Working days|أيام الشغل
+Working week|أسبوع الشغل
+Work|شغل
+Works for a single phase too: give a summary task a deadline, then pick it in the planner.|بيشتغل لمرحلة واحدة كمان: حط آخر ميعاد لمهمة ملخّصة، وبعدين اختارها هنا.
+Yes|أيوه
+You'll make it with the current plan — no overtime or weekend work needed.|هتلحق بالخطة الحالية — مش محتاج وقت إضافي ولا شغل ويك إند.
+Your ClickUp token was not accepted.|توكن ClickUp بتاعك اترفض.
+Zoom|التكبير
+Hours per day|ساعات في اليوم
+Max units %|أقصى نسبة %
+Rate per hour|السعر في الساعة
+Personal API token|توكن API الشخصي
+Task name|اسم المهمة
+Complete|الإنجاز
+a day|في اليوم
+added from Google Calendar|اتضافت من تقويم جوجل
+and its tasks…|ومهامه…
+are done here but open in ClickUp — tap Send to update them.|خلصت هنا بس لسه مفتوحة في ClickUp — دوس ابعت عشان تحدّثهم.
+booked over max units on some days. Check Resources, or turn on leveling in Project.|محمّل أكتر من طاقته في بعض الأيام. شوف الموارد، أو شغّل التوزيع في المشروع.
+by resource leveling.|بسبب توزيع الموارد.
+d ago|ي فات
+done ·|خلصت ·
+extra hours a day|ساعات إضافية في اليوم
+extra hour|ساعة إضافية
+finish after the deadline.|بتخلص بعد آخر ميعاد.
+from ClickUp|من ClickUp
+h a day of overtime and every|س وقت إضافي في اليوم وكل
+h ago|س فاتت
+h days) on working days from|س في اليوم) في أيام الشغل من
+h of work|س شغل
+h × max units).|س × أقصى نسبة).
+h/day ·|س/يوم ·
+holiday calendar not found|تقويم الإجازات مش موجود
+in progress ·|شغالة ·
+just now|دلوقتي
+late ·|متأخرة ·
+links added|روابط اتضافت
+marked done,|اتعلّمت خلصت،
+min ago|دقيقة فاتت
+no internet connection|مفيش اتصال بالنت
+not started|مبدأتش
+not yet|لسه
+of slack|سماح
+on budget|في حدود الميزانية
+on the critical path with no people assigned (a supplier lead time?). Overtime and weekends won't really shorten|على المسار الحرج ومفيش ناس متعيّنة (مدة توريد؟). الوقت الإضافي والويك إند مش هيقصّروا فعلاً
+on the critical path|على المسار الحرج
+past day|يوم فات
+right on the due date|في ميعاد التسليم بالظبط
+the view|العرض
+to spare|زيادة
+unless you tap Send my changes first|إلا لو دوست ابعت تعديلاتي الأول
+until it's done.|لحد ما تخلص.
+until the due date, it finishes on|لحد ميعاد التسليم، بتخلص يوم
+upcoming holiday|إجازة جاية
+vs baseline|مقارنة بخط الأساس
+weekend days|أيام ويك إند
+weekend day|يوم ويك إند
+working days ·|أيام شغل ·
+working days|أيام شغل
+working day|يوم شغل
+· baseline finish|· نهاية خط الأساس
+· critical path|· المسار الحرج
+· due|· الميعاد
+· last sync failed|· آخر مزامنة فشلت
+· re-checked every week.|· بيتراجع كل أسبوع.
+— ask the supplier to expedite instead.|— اطلب من المورّد يستعجل بدل كده.
+— choose —|— اختار —
+— removed —|— اتشال —
+” allows. Auto would move it to|” تسمح. التلقائي كان هيحرّكها لـ
+…or paste any ClickUp link to keep this project synced from it|…أو الزق أي لينك ClickUp عشان المشروع يفضل متزامن معاه
+← Outdent|→ إزاحة لبرّه
+↑ Move up|↑ لفوق
+↓ Move down|↓ لتحت
+⏱️ Overtime|⏱️ وقت إضافي
+⚖️ Mix of both|⚖️ خليط من الاتنين
+📅 Weekend work|📅 شغل الويك إند
+🔄 Synced with ClickUp ·|🔄 متزامن مع ClickUp ·
+Wallpaper colours|ألوان الخلفية
+Use the colours of your wallpaper (Material You)|استخدم ألوان خلفية الموبايل (Material You)
+OK|موافق
+AM|ص
+PM|م
+Weekly|أسبوعي
+Monthly|شهري
+days|أيام
+day|يوم
+tasks|مهام
+task|مهمة
+hours|ساعات
+January|يناير
+February|فبراير
+March|مارس
+April|أبريل
+June|يونيو
+July|يوليو
+August|أغسطس
+September|سبتمبر
+October|أكتوبر
+November|نوفمبر
+December|ديسمبر
+Jan|يناير
+Feb|فبراير
+Mar|مارس
+Apr|أبريل
+Jun|يونيو
+Jul|يوليو
+Aug|أغسطس
+Sep|سبتمبر
+Oct|أكتوبر
+Nov|نوفمبر
+Dec|ديسمبر
+Sunday|الأحد
+Monday|الاتنين
+Tuesday|التلات
+Wednesday|الأربع
+Thursday|الخميس
+Friday|الجمعة
+Saturday|السبت
+Sun|أحد
+Mon|اتنين
+Tue|تلات
+Wed|أربع
+Thu|خميس
+Fri|جمعة
+Sat|سبت
+re:(\\d+)d\\b|$1ي
+re:(\\d+)h\\b|$1س
+re:([؀-ۿ])\\(s\\)|$1
+Reset…|إعادة ضبط…
+Reminder time|وقت التذكير
+ClickUp link|لينك ClickUp
+e.g.|مثلاً
+behind|متأخر فيها
+Nothing late|مفيش حاجة متأخرة
+spent|اتصرف
+Not set|مش متحدد
+Description|الوصف
+Optional|اختياري
+Var.|الفرق
+Saturdays only|السبت بس
+Red = over capacity|الأحمر = فوق الطاقة
+over capacity|فوق الطاقة
+Delays tasks so nobody is booked over their max units. Critical and earlier tasks go first; manual tasks never move.|بيأخّر المهام عشان محدش يبقى محمّل فوق طاقته. المهام الحرجة والأقدم بتمشي الأول؛ والمهام اليدوي مبتتحركش.
+Save a baseline when the plan is approved; later changes are compared against it.|احفظ خط أساس لما الخطة تتعتمد؛ والتغييرات بعد كده بتتقارن بيه.
+Project due date|ميعاد تسليم المشروع
+Project manager|مدير المشروع
+Overtime pay (% of normal rate)|أجر الوقت الإضافي (% من السعر العادي)
+due date|ميعاد التسليم
+per|لكل
+Due date|ميعاد التسليم
+re:^Finish (?=\\d)|النهاية 
+re:^Overbooked (?=\\d)|محمّل زيادة 
+re:\\bTasks: |المهام: 
+re:(\\d) AM\\b|$1 ص
+re:(\\d) PM\\b|$1 م
+re:^Starts (?=\\d)|بتبدأ 
+Notifications are working.|الإشعارات شغّالة.`;</script>
+<!-- mkar:start · Arabic for apps written in English: the language switch in Settings and a translator that turns the page into Arabic from the app's dictionary (window.MKAR_DICT, lines "English|Arabic"). Same block in every app; configure through window.MKAR_CFG. -->
+<style id="mkar-css">
+.mkar-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
+.mkar-row>span{font-size:15px;font-weight:600}
+.mkar-seg{display:inline-flex;background:var(--mk-tint,var(--soft,#dce7f8));border-radius:999px;padding:4px;gap:2px}
+.mkar-seg button{border:0;background:none;color:inherit;font:600 14px system-ui,sans-serif;min-height:36px;padding:0 16px;border-radius:999px;cursor:pointer}
+.mkar-seg button.on{background:var(--mk-card,var(--card,#fff));color:var(--mk-acc,var(--accent,#0d3b8c));box-shadow:0 1px 3px rgba(0,0,0,.15)}
+</style>
+<script id="mkar-js">(function(){
+var D=document,R=D.documentElement,C=window.MKAR_CFG||{},AR=R.lang==='ar';
+function set(l){try{localStorage.setItem((C.app||'app')+'-lang',l)}catch(e){}try{window.MKL&&MKL.set(l)}catch(e){}location.reload()}
+try{window.MKL&&MKL.set(AR?'ar':'en')}catch(e){}
+var M={},RX=null,RE=[];
+function build(){if(RX)return;String(window.MKAR_DICT||'').split('\n').forEach(function(l){if(l.slice(0,3)==='re:'){var j=l.lastIndexOf('|');if(j>3)try{RE.push([new RegExp(l.slice(3,j),'g'),l.slice(j+1)])}catch(e){}return}var i=l.indexOf('|');if(i>0){var k=l.slice(0,i).trim(),v=l.slice(i+1).trim();if(k){M[k]=v;var e=/^\p{Extended_Pictographic}\uFE0F?\s+/u;if(e.test(k)){var k2=k.replace(e,'');if(!(k2 in M))M[k2]=v.replace(e,'')}}}});
+ var DT=/^(Today|Tomorrow|Yesterday|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December|Sun|Mon|Tue|Wed|Thu|Fri|Sat|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/;
+ /* one capitalised word (a label like "Start") is only translated when it is the whole text, so names the user typed stay as they are */
+ var ks=Object.keys(M).filter(function(k){return !/^[A-Z][A-Za-z]*$/.test(k)||DT.test(k)}).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});
+ RX=ks.length?new RegExp('(?<![A-Za-z])(?:'+ks.join('|')+')(?![A-Za-z])','g'):null}
+function tr(s){if(!AR||s==null)return s;s=String(s);if(!/[A-Za-z]/.test(s))return s;build();var t=M[s.trim()];if(t!=null)return s.replace(s.trim(),t);if(RX)s=s.replace(RX,function(m){return M[m]});for(var i=0;i<RE.length;i++)s=s.replace(RE[i][0],RE[i][1]);return s}
+var SKIP='script,style,textarea,[data-notr],[contenteditable],code,.mkar-row'+(C.skip?','+C.skip:'');
+var ATTR=['placeholder','aria-label','title'];
+var DONE=new WeakMap();
+function trText(n){var v=n.data;if(DONE.get(n)===v||!/[A-Za-z]/.test(v))return;var t=tr(v);DONE.set(n,t);if(t!==v)n.data=t}
+function trNode(n){if(n.nodeType===3){var p=n.parentElement;if(!p||p.closest(SKIP))return;trText(n);return}
+ if(n.nodeType!==1||n.closest(SKIP))return;
+ var w=D.createTreeWalker(n,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT),c=n;
+ do{if(c.nodeType===3){var pe=c.parentElement;if(pe&&!pe.closest(SKIP))trText(c)}
+  else for(var i=0;i<ATTR.length;i++){var a=c.getAttribute(ATTR[i]);if(a&&/[A-Za-z]/.test(a)&&c.getAttribute('data-mkar-'+ATTR[i])!==a){var b=tr(a);c.setAttribute('data-mkar-'+ATTR[i],b);if(b!==a)c.setAttribute(ATTR[i],b)}}}while((c=w.nextNode()))}
+/* the language switch, added to Settings next to the theme control */
+function row(){var a=C.before&&D.querySelector(C.before);if(!a||D.querySelector('.mkar-row'))return;
+ var r=D.createElement('div');r.className='mkar-row';r.innerHTML='<span>'+(AR?'اللغة':'Language')+'</span><div class="mkar-seg"><button type="button" data-l="ar"'+(AR?' class="on"':'')+'>العربية</button><button type="button" data-l="en"'+(AR?'':' class="on"')+'>English</button></div>';
+ r.addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(b&&(b.dataset.l==='ar')!==AR)set(b.dataset.l)});
+ var at=C.wrap?a.closest(C.wrap)||a:a;at.parentNode.insertBefore(r,C.after?at.nextSibling:at)}
+var q=new Set(),busy=false;
+function flush(){busy=false;var a=Array.from(q);q.clear();if(AR)a.forEach(function(n){if(n.isConnected)trNode(n)});row()}
+function go(){if(AR)trNode(D.body);row();
+ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')q.add(m.target);else if(m.type==='attributes')q.add(m.target);else for(var j=0;j<m.addedNodes.length;j++)q.add(m.addedNodes[j])}
+  if(q.size&&!busy){busy=true;queueMicrotask(flush)}}).observe(D.body,AR?{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR}:{childList:true,subtree:true})}
+if(D.body)go();else D.addEventListener('DOMContentLoaded',go);
+/* texts the page hands to the phone (notifications, widgets: JSON) or prints (HTML reports) */
+var NOK=/^(id|cid|pid|k|kind|name|wa|waname|phone|photo|img|url|key|tz|ch|act)$/;
+function trj(j){if(!AR)return j;try{var o=JSON.parse(j);(function w(x){if(Array.isArray(x))x.forEach(function(v,i){if(typeof v==='string')x[i]=tr(v);else if(v&&typeof v==='object')w(v)});else if(x&&typeof x==='object')for(var k in x){var v=x[k];if(typeof v==='string'){if(!NOK.test(k))x[k]=tr(v)}else if(v&&typeof v==='object')w(v)}})(o);return JSON.stringify(o)}catch(e){return j}}
+function trh(h){if(!AR)return h;var keep=[];h=String(h).replace(/<(style|script)[\s\S]*?<\/\1>/gi,function(m){keep.push(m.replace(/text-align:\s*left/g,'text-align:right'));return '\u0001'+(keep.length-1)+'\u0001'});
+ h=h.replace(/<html([^>]*)>/i,function(m,a){return '<html'+a.replace(/\s(lang|dir)="[^"]*"/g,'')+' lang="ar" dir="rtl">'}).replace(/>([^<]+)</g,function(m,t){return '>'+tr(t)+'<'});
+ return h.replace(/\u0001(\d+)\u0001/g,function(m,i){return keep[+i]})}
+window.MKAR={ar:AR,tr:tr,trj:trj,trh:trh,set:set};
+})();</script>
+<!-- mkar:end -->
 </head>
 <body>
 <div id="top"><header><button id="back" class="hide" aria-label="Back">‹</button><h1 id="title">Planner<span class="dot">.</span></h1><button id="mkxSearch" type="button" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><button id="gear" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
@@ -2248,7 +2882,7 @@ function planItems(){if(!D.settings.remind)return[];const items=[],now=Date.now(
   items.push({t:t.getTime(),id:'pl-'+d,k:'remind',title:'Planner · today',text:[o.s.length?'Starts: '+o.s.slice(0,6).join(', '):'',o.d.length?'Due: '+o.d.slice(0,6).join(', '):''].filter(Boolean).join('\n')})}
  return items.slice(0,40)}
 let syncT=null,askedNotif=false;
-function syncNative(){if(!hasNative())return;clearTimeout(syncT);syncT=setTimeout(()=>{try{const items=planItems();Android.setPlan(JSON.stringify(items));
+function syncNative(){if(!hasNative())return;clearTimeout(syncT);syncT=setTimeout(()=>{try{const items=planItems();Android.setPlan(window.MKAR?MKAR.trj(JSON.stringify(items)):JSON.stringify(items));
   if(items.length&&!askedNotif&&typeof Android.notifStatus==='function'&&Android.notifStatus()!=='granted'){askedNotif=true;Android.askNotifications()}
   if(Android.storeBackup)Android.storeBackup(JSON.stringify({app:'planner',version:1,exported:new Date().toISOString(),data:D}))}catch(e){}},500)}
 window.onDrive=o=>{if(!o)return;if(o.type==='status'){drive=o;if(o.justConnected)toast('Google Drive connected');if(o.message)toast(o.message)}
@@ -2574,7 +3208,7 @@ async function act(a,el){const p=curP(),d=el.dataset;
   case 'cupush':cuPush();break;case 'cupull':cuPull();break;
   case 'cuunlink':if(await ask('Unlink the ClickUp list?','Unlink','Tasks stay in ClickUp; Planner stops syncing them.')){p.cu=null;cuLog=[];save();render()}break;
   case 'cutest':try{const t=(await cu('GET','/team')).teams||[];toast('Connected to '+(t.map(x=>x.name).join(', ')||'ClickUp'))}catch(e){toast(errMsg(e))}break;
-  case 'testnotif':if(hasNative()){Android.setPlan(JSON.stringify([{t:Date.now()+3000,id:'test',k:'remind',title:'Planner',text:'Notifications are working.'}].concat(planItems())));toast('Test notification in 3 seconds')}break;
+  case 'testnotif':if(hasNative()){Android.setPlan((window.MKAR?MKAR.trj:String)(JSON.stringify([{t:Date.now()+3000,id:'test',k:'remind',title:'Planner',text:'Notifications are working.'}].concat(planItems()))));toast('Test notification in 3 seconds')}break;
   case 'dconnect':Android.driveConnect();break;case 'dbackup':syncNative();setTimeout(()=>Android.driveBackupNow(),700);break;
   case 'drestore':Android.driveRestore();break;case 'ddisc':Android.driveDisconnect();break;
   case 'backup':saveText('planner-backup-'+today+'.json',JSON.stringify({app:'planner',version:1,exported:new Date().toISOString(),data:{...D,settings:{...D.settings,cuToken:''}}},null,1));break;
@@ -2840,87 +3474,61 @@ if(D.readyState==='complete')setTimeout(start,0);else window.addEventListener('l
 <!-- mkx2:end -->
 <script id="mk-help">
 /* help content for this app: what each screen does (? button) and the FAQ page */
-window.MKHELP={
-screens:{
- home:{t:'Home — your project at a glance',
-  d:'The current project: when it finishes, what it costs, critical and late tasks, and what starts this week. Your other projects are listed below.',
-  s:['No project yet? Tap <b>New project</b>, or import one from a ClickUp link, or start from the template.',
-   'Read the boxes: project finish (and how far it is from the baseline), total cost, working days, critical and late tasks.',
-   'If the project finishes after your due date, tap <b>See overtime &amp; weekend options</b> to see how to catch up.',
-   'Under <b>Projects</b>, tap another project to switch to it. Press and hold a project for more options.'],
-  tips:['The round <b>+</b> button adds a task to the current project.']},
- tasks:{t:'Tasks',
-  d:'Every task of the project in outline order, with dates, progress and who does it.',
-  s:['Tap the round <b>+</b> button to add a task.',
-   'Tap a task to edit its name, duration, dates, % complete, predecessors and resources.',
-   'Use the filter at the top: critical path, late &amp; behind, not done, due in 14 days, milestones or overbooked.',
-   'To make a task part of a bigger one, open it and use <b>Indent →</b>. The bigger one becomes a summary task.'],
-  tips:['Tap a task to see it. The pen edits it and the bin deletes it.','Press and hold a task for quick actions.']},
- gantt:{t:'Gantt chart',
-  d:'The project as bars on a calendar: when each task starts and ends, links between tasks, and the critical path.',
-  s:['Scroll sideways to move through time; switch between <b>Weeks</b> and <b>Months</b>.',
-   'Turn on <b>Critical path</b> to see the tasks that decide the finish date (red).',
-   'Turn on <b>Baseline</b> to compare with the approved plan, and <b>Links</b> to see dependencies.',
-   'Tap a bar to open the task.']},
- res:{t:'Resources — people, materials and costs',
-  d:'Who and what the project uses, their rates, and the weekly workload of each person.',
-  s:['Tap the round <b>+</b> button to add a resource.',
-   'Choose the type: <b>Work</b> (people), <b>Material</b> or <b>Cost</b> (budget item), and type the rate.',
-   'Assign resources to tasks from inside each task.',
-   'Red weeks mean someone is over capacity: lower units, move tasks, add people, or turn on <b>Level resources</b> in the Project tab.']},
- reports:{t:'Reports',
-  d:'Progress, earned value, late tasks, milestones, cost by resource, the critical path and the full task table.',
-  s:['Read <b>Overall progress</b> and the finish date.',
-   'Set a baseline in the Project tab to see <b>Earned value</b> (SPI and CPI). Below 1.00 means behind schedule or over budget.',
-   'Check <b>Late &amp; behind</b> and <b>Upcoming milestones</b>.',
-   'Tap <b>Export CSV</b> to open the task table in Excel.']},
- project:{t:'Project settings',
-  d:'The project\'s name, start, currency, working calendar, scheduling, baseline, ClickUp link and export.',
-  s:['Set the <b>Project start</b>, <b>Currency</b> and <b>Hours per day</b>.',
-   'Under <b>Working calendar</b> tick the working days. Official holidays are skipped.',
-   'When the plan is approved, tap <b>Set baseline</b>. Later changes are compared with it.',
-   'Under <b>Export</b> save <b>Tasks (CSV)</b> for Excel or the <b>Project file</b> to open on another phone.']},
- task:{t:'Task',
-  d:'Everything about one task.',
-  s:['Type the <b>Task name</b> and <b>Duration (days)</b>.',
-   'Use <b>Start no earlier than</b> or <b>Deadline</b> if a date is fixed.',
-   'Under <b>Predecessors</b> pick the tasks that must happen first (FS, SS, FF or SF, with lag in working days).',
-   'Add <b>Resources</b>: people as % of their day, materials as quantity, cost items as an amount.',
-   'Move the <b>Complete</b> slider as work gets done, then tap <b>Save task</b>.'],
-  tips:['Tick <b>Milestone</b> for a key date with no work.','<b>Manual</b> scheduling keeps the dates you type: the task never moves by itself.']},
- resed:{t:'Resource',
-  d:'One person, material or cost item.',
-  s:['Type the <b>Name</b> and choose the type.','For people set <b>Max units %</b> (100% = full time) and the <b>Rate per hour</b>.','For materials set the unit and <b>Cost per unit</b>.','Tap <b>Add resource</b> (or save).']},
- newproj:{t:'New project',
-  d:'Start a project from scratch, from the template, or from ClickUp.',
-  s:['Type the <b>Project name</b> and <b>Start date</b>.','Choose the currency, working week and official holidays.','Tap <b>Create project</b>.','Or paste a ClickUp link under <b>Import from ClickUp</b> and tap <b>Import</b>.']},
- catch:{t:'Finish on time',
-  d:'How much overtime or weekend work would bring the project back to its due date.',
-  s:['Set the <b>Due date</b>.','Choose <b>Most overtime a day</b> and which weekend days can be worked.','Read the options and their extra cost (overtime pay %).']},
- settings:{t:'Settings',
-  d:'Look, reminders, ClickUp, Google Drive backup and data.',
-  s:['Choose the theme under <b>Appearance</b>.','Turn on <b>Remind me of tasks starting or due</b> and pick the time.','Paste your ClickUp <b>Personal API token</b> and tap <b>Test connection</b>.','Connect Google Drive for a daily backup, or tap <b>Back up</b> to save a file.']},
- more:{t:'More',d:'The pages that do not fit on the bottom bar.',s:['Tap a page to open it.','Tap <b>Choose the bar buttons</b> to pick the pages on the bar (up to 4).']}
-},
-faq:[
- {c:'home',q:'How do I create a project?',k:'new project start',s:['Tap the round house button to go Home.','Tap <b>New project</b>. If you already have projects, it is the last row under <b>Projects</b>.','Type the name and start date, choose currency, working week and holidays.','Tap <b>Create project</b>.']},
- {c:'home',q:'How do I switch between projects?',k:'switch project',s:['Go Home.','Under <b>Projects</b>, tap the project you want.','Every page now shows that project.']},
- {c:'tasks',q:'How do I add a task?',k:'add task new',s:['Open <b>Tasks</b>.','Tap the round <b>+</b> button.','Type the name and duration, add predecessors and resources.','Tap <b>Save task</b>.']},
- {c:'tasks',q:'How do I make subtasks?',k:'subtask summary indent outline',s:['Open the task that should go under another one.','Under <b>Outline</b> tap <b>Indent →</b>.','The task above becomes a summary task: its dates, progress and cost come from its subtasks.','Use <b>← Outdent</b> to undo.']},
- {c:'tasks',q:'How do I link tasks (one starts after another)?',k:'predecessor dependency link fs',s:['Open the task that comes second.','Under <b>Predecessors</b> add the task that must happen first.','Choose the link type (FS = starts when the other finishes) and any lag in working days.','Save. The dates move by themselves.']},
- {c:'tasks',q:'How do I record progress?',k:'progress percent complete done',s:['Open the task.','Move the <b>Complete</b> slider to the % done.','Save. Late tasks show in <b>Late &amp; behind</b>.']},
- {c:'gantt',q:'What is the critical path?',k:'critical red',a:'The chain of tasks that decides the finish date. If any of them slips, the whole project finishes later.',s:['Open <b>Gantt</b> and turn on <b>Critical path</b>: those tasks are red.','In <b>Tasks</b>, filter by <b>Critical path</b> to list them.']},
- {c:'res',q:'How do I assign a person to a task?',k:'assign resource person',s:['Add the person in <b>Resources</b> (round <b>+</b> button).','Open the task.','Under <b>Resources</b> add the person and their % of the day.','Save. Costs and workload update.']},
- {c:'res',q:'Someone is overbooked. How do I fix it?',k:'overbooked overload level',s:['Open <b>Resources</b> to see the red weeks.','Lower their units on some tasks, move tasks, or add another person.','Or open <b>Project</b> and turn on <b>Level resources automatically</b>: tasks are delayed so nobody is over capacity.']},
- {c:'project',q:'How do I set a baseline?',k:'baseline approve compare',s:['Open <b>Project</b>.','When the plan is approved, tap <b>Set baseline</b>.','Later, the Gantt, Home and Reports show how far you are from it. Tap <b>Update baseline</b> to replace it.']},
- {c:'home',q:'The project will finish late. What can I do?',k:'late overtime weekend catch up',s:['On Home tap <b>See overtime &amp; weekend options</b>.','Set the due date and how much overtime and weekend work is possible.','Pick an option. You can also shorten critical tasks or add people.']},
- {c:'reports',q:'How do I export the plan to Excel?',k:'export csv excel',s:['Open <b>Reports</b> and tap <b>Export CSV</b>, or open <b>Project › Export › Tasks (CSV)</b>.','Share or save the file and open it in Excel.']},
- {c:'project',q:'How do I import from ClickUp?',k:'clickup import sync',s:['In Settings, paste your ClickUp <b>Personal API token</b> (ClickUp: avatar › Settings › Apps › API Token).','On Home tap <b>New project</b> (or <b>Import from a ClickUp link</b> on a first start).','Paste the link of a ClickUp list, folder, space or task and tap <b>Import</b>.','The project keeps updating from ClickUp.']},
- {c:'project',q:'How do I move a project to another phone?',k:'export project file share',s:['Open <b>Project › Export</b> and save the <b>Project file</b>.','Send it to the other phone.','There, open <b>Settings › Restore / import</b> and choose the file.']},
- {c:'settings',q:'How do I back up all my projects?',k:'backup drive restore',s:['Open <b>Settings</b>.','Tap <b>Connect Google Drive</b>: all projects are backed up every day to a "Planner Backups" folder.','Or tap <b>Back up</b> to save a file.']},
- {c:'settings',q:'How do I get reminders for tasks?',k:'reminder notification',s:['Open <b>Settings › Reminders</b>.','Turn on <b>Remind me of tasks starting or due</b> and choose the time.','Tap <b>Send a test notification</b> to check.']},
- {c:'',q:'How do I move between pages?',k:'swipe navigate',s:['Tap a page on the bottom bar, or swipe the screen left or right.','The round house button at the top takes you Home.','Pages that do not fit on the bar are in <b>More</b>.']}
-]};
+window.MKHELP={"screens":{"home":{"t":{"en":"Home — your project at a glance","ar":"الرئيسية — مشروعك في لمحة"},
+"d":{"en":"The current project: when it finishes, what it costs, critical and late tasks, and what starts this week. Your other projects are listed below.","ar":"المشروع الحالي: هيخلص امتى، وبيتكلف قد إيه، والمهام الحرجة والمتأخرة، واللي بيبدأ الأسبوع ده. ومشاريعك التانية متعرضة تحت."},
+"s":[{"en":"No project yet? Tap <b>New project</b>, or import one from a ClickUp link, or start from the template.","ar":"لسه مفيش مشروع؟ دوس <b>مشروع جديد</b>، أو استورد واحد من لينك ClickUp، أو ابدأ من القالب."},{"en":"Read the boxes: project finish (and how far it is from the baseline), total cost, working days, critical and late tasks.","ar":"اقرا المربعات: نهاية المشروع (وبعيدة قد إيه عن خط الأساس)، والتكلفة الكلية، وأيام الشغل، والمهام الحرجة والمتأخرة."},{"en":"If the project finishes after your due date, tap <b>See overtime &amp; weekend options</b> to see how to catch up.","ar":"لو المشروع بيخلص بعد ميعاد التسليم، دوس <b>شوف اختيارات الوقت الإضافي والويك إند</b> عشان تعرف تلحق إزاي."},{"en":"Under <b>Projects</b>, tap another project to switch to it. Press and hold a project for more options.","ar":"تحت <b>المشاريع</b>، دوس على مشروع تاني عشان تنقل له. اضغط مطوّل على مشروع عشان اختيارات أكتر."}],"tips":[{"en":"The round <b>+</b> button adds a task to the current project.","ar":"زرار <b>+</b> المدوّر بيضيف مهمة للمشروع الحالي."}]},
+"tasks":{"t":{"en":"Tasks","ar":"المهام"},
+"d":{"en":"Every task of the project in outline order, with dates, progress and who does it.","ar":"كل مهام المشروع بترتيب الهيكل، بتواريخها وإنجازها ومين بيعملها."},
+"s":[{"en":"Tap the round <b>+</b> button to add a task.","ar":"دوس زرار <b>+</b> المدوّر عشان تضيف مهمة."},{"en":"Tap a task to edit its name, duration, dates, % complete, predecessors and resources.","ar":"دوس على مهمة عشان تعدّل اسمها ومدتها وتواريخها ونسبة إنجازها ومهامها السابقة ومواردها."},{"en":"Use the filter at the top: critical path, late &amp; behind, not done, due in 14 days, milestones or overbooked.","ar":"استخدم الفلتر اللي فوق: المسار الحرج، المتأخرة، اللي مخلصتش، اللي ميعادها خلال 14 يوم، المعالم أو المحمّل زيادة."},{"en":"To make a task part of a bigger one, open it and use <b>Indent →</b>. The bigger one becomes a summary task.","ar":"عشان تخلّي مهمة جزء من مهمة أكبر، افتحها واستخدم <b>إزاحة لجوه ←</b>. الكبيرة بتبقى مهمة ملخّصة."}],"tips":[{"en":"Tap a task to see it. The pen edits it and the bin deletes it.","ar":"دوس على مهمة عشان تشوفها. القلم بيعدّلها والسلة بتحذفها."},{"en":"Press and hold a task for quick actions.","ar":"اضغط مطوّل على مهمة عشان إجراءات سريعة."}]},
+"gantt":{"t":{"en":"Gantt chart","ar":"مخطط جانت"},
+"d":{"en":"The project as bars on a calendar: when each task starts and ends, links between tasks, and the critical path.","ar":"المشروع كأعمدة على تقويم: كل مهمة بتبدأ وتخلص امتى، والروابط بين المهام، والمسار الحرج."},
+"s":[{"en":"Scroll sideways to move through time; switch between <b>Weeks</b> and <b>Months</b>.","ar":"اسحب بالعرض عشان تتحرك في الوقت؛ وبدّل بين <b>أسابيع</b> و<b>شهور</b>."},{"en":"Turn on <b>Critical path</b> to see the tasks that decide the finish date (red).","ar":"شغّل <b>المسار الحرج</b> عشان تشوف المهام اللي بتحدد ميعاد النهاية (أحمر)."},{"en":"Turn on <b>Baseline</b> to compare with the approved plan, and <b>Links</b> to see dependencies.","ar":"شغّل <b>خط الأساس</b> عشان تقارن بالخطة المعتمدة، و<b>الروابط</b> عشان تشوف الاعتماديات."},{"en":"Tap a bar to open the task.","ar":"دوس على عمود عشان تفتح المهمة."}]},
+"res":{"t":{"en":"Resources — people, materials and costs","ar":"الموارد — ناس وخامات وتكاليف"},
+"d":{"en":"Who and what the project uses, their rates, and the weekly workload of each person.","ar":"مين وإيه اللي المشروع بيستخدمه، وأسعارهم، وحِمل الشغل الأسبوعي لكل واحد."},
+"s":[{"en":"Tap the round <b>+</b> button to add a resource.","ar":"دوس زرار <b>+</b> المدوّر عشان تضيف مورد."},{"en":"Choose the type: <b>Work</b> (people), <b>Material</b> or <b>Cost</b> (budget item), and type the rate.","ar":"اختار النوع: <b>شغل</b> (ناس)، أو <b>خامة</b>، أو <b>تكلفة</b> (بند ميزانية)، واكتب السعر."},{"en":"Assign resources to tasks from inside each task.","ar":"عيّن الموارد للمهام من جوه كل مهمة."},{"en":"Red weeks mean someone is over capacity: lower units, move tasks, add people, or turn on <b>Level resources</b> in the Project tab.","ar":"الأسابيع الحمرا معناها إن فيه حد فوق طاقته: قلّل النسبة، أو حرّك مهام، أو ضيف ناس، أو شغّل <b>توزيع الموارد</b> في تبويب المشروع."}]},
+"reports":{"t":{"en":"Reports","ar":"التقارير"},
+"d":{"en":"Progress, earned value, late tasks, milestones, cost by resource, the critical path and the full task table.","ar":"الإنجاز، والقيمة المكتسبة، والمهام المتأخرة، والمعالم، والتكلفة حسب المورد، والمسار الحرج، وجدول المهام كامل."},
+"s":[{"en":"Read <b>Overall progress</b> and the finish date.","ar":"اقرا <b>الإنجاز الكلي</b> وتاريخ النهاية."},{"en":"Set a baseline in the Project tab to see <b>Earned value</b> (SPI and CPI). Below 1.00 means behind schedule or over budget.","ar":"حدّد خط أساس في تبويب المشروع عشان تشوف <b>القيمة المكتسبة</b> (SPI وCPI). أقل من 1.00 معناه متأخر عن الجدول أو فوق الميزانية."},{"en":"Check <b>Late &amp; behind</b> and <b>Upcoming milestones</b>.","ar":"شوف <b>المتأخرة</b> و<b>المعالم الجاية</b>."},{"en":"Tap <b>Export CSV</b> to open the task table in Excel.","ar":"دوس <b>تصدير CSV</b> عشان تفتح جدول المهام في Excel."}]},
+"project":{"t":{"en":"Project settings","ar":"إعدادات المشروع"},
+"d":{"en":"The project's name, start, currency, working calendar, scheduling, baseline, ClickUp link and export.","ar":"اسم المشروع، وبدايته، وعملته، وتقويم الشغل، والجدولة، وخط الأساس، ولينك ClickUp، والتصدير."},
+"s":[{"en":"Set the <b>Project start</b>, <b>Currency</b> and <b>Hours per day</b>.","ar":"حدّد <b>بداية المشروع</b> و<b>العملة</b> و<b>ساعات في اليوم</b>."},{"en":"Under <b>Working calendar</b> tick the working days. Official holidays are skipped.","ar":"تحت <b>تقويم الشغل</b> علّم أيام الشغل. الإجازات الرسمية بتتخطّى."},{"en":"When the plan is approved, tap <b>Set baseline</b>. Later changes are compared with it.","ar":"لما الخطة تتعتمد، دوس <b>حدّد خط الأساس</b>. التغييرات بعد كده بتتقارن بيه."},{"en":"Under <b>Export</b> save <b>Tasks (CSV)</b> for Excel or the <b>Project file</b> to open on another phone.","ar":"تحت <b>تصدير</b> احفظ <b>المهام (CSV)</b> لـ Excel أو <b>ملف المشروع</b> عشان تفتحه على موبايل تاني."}]},
+"task":{"t":{"en":"Task","ar":"المهمة"},
+"d":{"en":"Everything about one task.","ar":"كل حاجة عن مهمة واحدة."},
+"s":[{"en":"Type the <b>Task name</b> and <b>Duration (days)</b>.","ar":"اكتب <b>اسم المهمة</b> و<b>المدة (أيام)</b>."},{"en":"Use <b>Start no earlier than</b> or <b>Deadline</b> if a date is fixed.","ar":"استخدم <b>متبدأش قبل</b> أو <b>آخر ميعاد</b> لو فيه تاريخ ثابت."},{"en":"Under <b>Predecessors</b> pick the tasks that must happen first (FS, SS, FF or SF, with lag in working days).","ar":"تحت <b>المهام السابقة</b> اختار المهام اللي لازم تحصل الأول (FS أو SS أو FF أو SF، مع تأخير بأيام الشغل)."},{"en":"Add <b>Resources</b>: people as % of their day, materials as quantity, cost items as an amount.","ar":"ضيف <b>موارد</b>: الناس كنسبة من يومهم، والخامات بالكمية، وبنود التكلفة بمبلغ."},{"en":"Move the <b>Complete</b> slider as work gets done, then tap <b>Save task</b>.","ar":"حرّك شريط <b>الإنجاز</b> مع تقدّم الشغل، وبعدين دوس <b>احفظ المهمة</b>."}],"tips":[{"en":"Tick <b>Milestone</b> for a key date with no work.","ar":"علّم <b>مَعلم</b> لتاريخ مهم من غير شغل."},{"en":"<b>Manual</b> scheduling keeps the dates you type: the task never moves by itself.","ar":"الجدولة <b>اليدوي</b> بتحافظ على التواريخ اللي بتكتبها: المهمة عمرها ما بتتحرك لوحدها."}]},
+"resed":{"t":{"en":"Resource","ar":"المورد"},
+"d":{"en":"One person, material or cost item.","ar":"شخص واحد أو خامة أو بند تكلفة."},
+"s":[{"en":"Type the <b>Name</b> and choose the type.","ar":"اكتب <b>الاسم</b> واختار النوع."},{"en":"For people set <b>Max units %</b> (100% = full time) and the <b>Rate per hour</b>.","ar":"للناس حدّد <b>أقصى نسبة %</b> (100% = دوام كامل) و<b>السعر في الساعة</b>."},{"en":"For materials set the unit and <b>Cost per unit</b>.","ar":"للخامات حدّد الوحدة و<b>تكلفة الوحدة</b>."},{"en":"Tap <b>Add resource</b> (or save).","ar":"دوس <b>إضافة مورد</b> (أو احفظ)."}]},
+"newproj":{"t":{"en":"New project","ar":"مشروع جديد"},
+"d":{"en":"Start a project from scratch, from the template, or from ClickUp.","ar":"ابدأ مشروع من الصفر، أو من القالب، أو من ClickUp."},
+"s":[{"en":"Type the <b>Project name</b> and <b>Start date</b>.","ar":"اكتب <b>اسم المشروع</b> و<b>تاريخ البداية</b>."},{"en":"Choose the currency, working week and official holidays.","ar":"اختار العملة وأسبوع الشغل والإجازات الرسمية."},{"en":"Tap <b>Create project</b>.","ar":"دوس <b>اعمل المشروع</b>."},{"en":"Or paste a ClickUp link under <b>Import from ClickUp</b> and tap <b>Import</b>.","ar":"أو الزق لينك ClickUp تحت <b>استيراد من ClickUp</b> ودوس <b>استيراد</b>."}]},
+"catch":{"t":{"en":"Finish on time","ar":"خلّص في الميعاد"},
+"d":{"en":"How much overtime or weekend work would bring the project back to its due date.","ar":"قد إيه وقت إضافي أو شغل ويك إند يرجّع المشروع لميعاد التسليم."},
+"s":[{"en":"Set the <b>Due date</b>.","ar":"حدّد <b>ميعاد التسليم</b>."},{"en":"Choose <b>Most overtime a day</b> and which weekend days can be worked.","ar":"اختار <b>أقصى وقت إضافي في اليوم</b> وأنهي أيام ويك إند ينفع يتشتغل فيها."},{"en":"Read the options and their extra cost (overtime pay %).","ar":"اقرا الاختيارات وتكلفتها الزيادة (نسبة أجر الوقت الإضافي)."}]},
+"settings":{"t":{"en":"Settings","ar":"الإعدادات"},
+"d":{"en":"Look, reminders, ClickUp, Google Drive backup and data.","ar":"الشكل، والتذكيرات، وClickUp، ونسخة Google Drive، والبيانات."},
+"s":[{"en":"Choose the theme under <b>Appearance</b>.","ar":"اختار المظهر تحت <b>الشكل</b>."},{"en":"Turn on <b>Remind me of tasks starting or due</b> and pick the time.","ar":"شغّل <b>فكّرني بالمهام اللي بتبدأ أو ميعادها</b> واختار الوقت."},{"en":"Paste your ClickUp <b>Personal API token</b> and tap <b>Test connection</b>.","ar":"الزق <b>توكن API الشخصي</b> بتاع ClickUp ودوس <b>جرّب الاتصال</b>."},{"en":"Connect Google Drive for a daily backup, or tap <b>Back up</b> to save a file.","ar":"اربط Google Drive لنسخة يومية، أو دوس <b>نسخة احتياطية</b> عشان تحفظ ملف."}]},
+"more":{"t":{"en":"More","ar":"المزيد"},
+"d":{"en":"The pages that do not fit on the bottom bar.","ar":"الصفحات اللي مش واخدة مكان في الشريط اللي تحت."},
+"s":[{"en":"Tap a page to open it.","ar":"دوس على صفحة عشان تفتحها."},{"en":"Tap <b>Choose the bar buttons</b> to pick the pages on the bar (up to 4).","ar":"دوس <b>اختار أزرار الشريط</b> عشان تختار الصفحات اللي على الشريط (لحد 4)."}]}},
+"faq":[{"c":"home","q":{"en":"How do I create a project?","ar":"أعمل مشروع إزاي؟"},
+"k":"new project start مشروع جديد بداية","s":[{"en":"Tap the round house button to go Home.","ar":"دوس زرار البيت المدوّر عشان تروح للرئيسية."},{"en":"Tap <b>New project</b>. If you already have projects, it is the last row under <b>Projects</b>.","ar":"دوس <b>مشروع جديد</b>. لو عندك مشاريع، هيبقى آخر سطر تحت <b>المشاريع</b>."},{"en":"Type the name and start date, choose currency, working week and holidays.","ar":"اكتب الاسم وتاريخ البداية، واختار العملة وأسبوع الشغل والإجازات."},{"en":"Tap <b>Create project</b>.","ar":"دوس <b>اعمل المشروع</b>."}]},{"c":"home","q":{"en":"How do I switch between projects?","ar":"أنقل بين المشاريع إزاي؟"},
+"k":"switch project نقل مشروع","s":[{"en":"Go Home.","ar":"روح للرئيسية."},{"en":"Under <b>Projects</b>, tap the project you want.","ar":"تحت <b>المشاريع</b>، دوس على المشروع اللي عايزه."},{"en":"Every page now shows that project.","ar":"كل الصفحات هتعرض المشروع ده."}]},{"c":"tasks","q":{"en":"How do I add a task?","ar":"أضيف مهمة إزاي؟"},
+"k":"add task new إضافة مهمة جديدة","s":[{"en":"Open <b>Tasks</b>.","ar":"افتح <b>المهام</b>."},{"en":"Tap the round <b>+</b> button.","ar":"دوس زرار <b>+</b> المدوّر."},{"en":"Type the name and duration, add predecessors and resources.","ar":"اكتب الاسم والمدة، وضيف المهام السابقة والموارد."},{"en":"Tap <b>Save task</b>.","ar":"دوس <b>احفظ المهمة</b>."}]},{"c":"tasks","q":{"en":"How do I make subtasks?","ar":"أعمل مهام فرعية إزاي؟"},
+"k":"subtask summary indent outline فرعية ملخصة إزاحة هيكل","s":[{"en":"Open the task that should go under another one.","ar":"افتح المهمة اللي المفروض تبقى تحت مهمة تانية."},{"en":"Under <b>Outline</b> tap <b>Indent →</b>.","ar":"تحت <b>الهيكل</b> دوس <b>إزاحة لجوه ←</b>."},{"en":"The task above becomes a summary task: its dates, progress and cost come from its subtasks.","ar":"المهمة اللي فوقها بتبقى ملخّصة: تواريخها وإنجازها وتكلفتها جاية من مهامها الفرعية."},{"en":"Use <b>← Outdent</b> to undo.","ar":"استخدم <b>→ إزاحة لبرّه</b> عشان ترجّعها."}]},{"c":"tasks","q":{"en":"How do I link tasks (one starts after another)?","ar":"أربط مهام ببعض إزاي (واحدة تبدأ بعد التانية)؟"},
+"k":"predecessor dependency link fs سابقة اعتمادية ربط","s":[{"en":"Open the task that comes second.","ar":"افتح المهمة اللي بتيجي تانية."},{"en":"Under <b>Predecessors</b> add the task that must happen first.","ar":"تحت <b>المهام السابقة</b> ضيف المهمة اللي لازم تحصل الأول."},{"en":"Choose the link type (FS = starts when the other finishes) and any lag in working days.","ar":"اختار نوع الربط (FS = بتبدأ لما التانية تخلص) وأي تأخير بأيام الشغل."},{"en":"Save. The dates move by themselves.","ar":"احفظ. التواريخ بتتحرك لوحدها."}]},{"c":"tasks","q":{"en":"How do I record progress?","ar":"أسجّل الإنجاز إزاي؟"},
+"k":"progress percent complete done إنجاز نسبة خلصت","s":[{"en":"Open the task.","ar":"افتح المهمة."},{"en":"Move the <b>Complete</b> slider to the % done.","ar":"حرّك شريط <b>الإنجاز</b> للنسبة اللي خلصت."},{"en":"Save. Late tasks show in <b>Late &amp; behind</b>.","ar":"احفظ. المهام المتأخرة بتظهر في <b>المتأخرة</b>."}]},{"c":"gantt","q":{"en":"What is the critical path?","ar":"يعني إيه المسار الحرج؟"},
+"k":"critical red حرج أحمر","a":{"en":"The chain of tasks that decides the finish date. If any of them slips, the whole project finishes later.","ar":"سلسلة المهام اللي بتحدد ميعاد النهاية. لو أي واحدة فيهم اتأخرت، المشروع كله بيخلص متأخر."},
+"s":[{"en":"Open <b>Gantt</b> and turn on <b>Critical path</b>: those tasks are red.","ar":"افتح <b>جانت</b> وشغّل <b>المسار الحرج</b>: المهام دي بتبقى حمرا."},{"en":"In <b>Tasks</b>, filter by <b>Critical path</b> to list them.","ar":"في <b>المهام</b>، فلتر بـ <b>المسار الحرج</b> عشان تعرضهم."}]},{"c":"res","q":{"en":"How do I assign a person to a task?","ar":"أعيّن شخص لمهمة إزاي؟"},
+"k":"assign resource person تعيين مورد شخص","s":[{"en":"Add the person in <b>Resources</b> (round <b>+</b> button).","ar":"ضيف الشخص في <b>الموارد</b> (زرار <b>+</b> المدوّر)."},{"en":"Open the task.","ar":"افتح المهمة."},{"en":"Under <b>Resources</b> add the person and their % of the day.","ar":"تحت <b>الموارد</b> ضيف الشخص ونسبته من اليوم."},{"en":"Save. Costs and workload update.","ar":"احفظ. التكاليف وحِمل الشغل بيتحدّثوا."}]},{"c":"res","q":{"en":"Someone is overbooked. How do I fix it?","ar":"فيه حد محمّل زيادة، أصلّحها إزاي؟"},
+"k":"overbooked overload level محمّل زيادة توزيع","s":[{"en":"Open <b>Resources</b> to see the red weeks.","ar":"افتح <b>الموارد</b> عشان تشوف الأسابيع الحمرا."},{"en":"Lower their units on some tasks, move tasks, or add another person.","ar":"قلّل نسبته في بعض المهام، أو حرّك مهام، أو ضيف شخص تاني."},{"en":"Or open <b>Project</b> and turn on <b>Level resources automatically</b>: tasks are delayed so nobody is over capacity.","ar":"أو افتح <b>المشروع</b> وشغّل <b>وزّع الموارد تلقائيًا</b>: المهام بتتأخر عشان محدش يبقى فوق طاقته."}]},{"c":"project","q":{"en":"How do I set a baseline?","ar":"أحدّد خط أساس إزاي؟"},
+"k":"baseline approve compare خط أساس اعتماد مقارنة","s":[{"en":"Open <b>Project</b>.","ar":"افتح <b>المشروع</b>."},{"en":"When the plan is approved, tap <b>Set baseline</b>.","ar":"لما الخطة تتعتمد، دوس <b>حدّد خط الأساس</b>."},{"en":"Later, the Gantt, Home and Reports show how far you are from it. Tap <b>Update baseline</b> to replace it.","ar":"بعد كده، الجانت والرئيسية والتقارير بتوريك انت بعيد عنه قد إيه. دوس <b>حدّث خط الأساس</b> عشان تستبدله."}]},{"c":"home","q":{"en":"The project will finish late. What can I do?","ar":"المشروع هيخلص متأخر، أعمل إيه؟"},
+"k":"late overtime weekend catch up متأخر وقت إضافي ويك إند","s":[{"en":"On Home tap <b>See overtime &amp; weekend options</b>.","ar":"في الرئيسية دوس <b>شوف اختيارات الوقت الإضافي والويك إند</b>."},{"en":"Set the due date and how much overtime and weekend work is possible.","ar":"حدّد ميعاد التسليم وقد إيه وقت إضافي وشغل ويك إند ينفع."},{"en":"Pick an option. You can also shorten critical tasks or add people.","ar":"اختار اختيار. وتقدر كمان تقصّر المهام الحرجة أو تضيف ناس."}]},{"c":"reports","q":{"en":"How do I export the plan to Excel?","ar":"أصدّر الخطة لـ Excel إزاي؟"},
+"k":"export csv excel تصدير csv excel","s":[{"en":"Open <b>Reports</b> and tap <b>Export CSV</b>, or open <b>Project › Export › Tasks (CSV)</b>.","ar":"افتح <b>التقارير</b> ودوس <b>تصدير CSV</b>، أو افتح <b>المشروع › تصدير › المهام (CSV)</b>."},{"en":"Share or save the file and open it in Excel.","ar":"شارك الملف أو احفظه وافتحه في Excel."}]},{"c":"project","q":{"en":"How do I import from ClickUp?","ar":"أستورد من ClickUp إزاي؟"},
+"k":"clickup import sync clickup استيراد مزامنة","s":[{"en":"In Settings, paste your ClickUp <b>Personal API token</b> (ClickUp: avatar › Settings › Apps › API Token).","ar":"في الإعدادات، الزق <b>توكن API الشخصي</b> بتاع ClickUp (في ClickUp: صورتك › Settings › Apps › API Token)."},{"en":"On Home tap <b>New project</b> (or <b>Import from a ClickUp link</b> on a first start).","ar":"في الرئيسية دوس <b>مشروع جديد</b> (أو <b>استيراد من لينك ClickUp</b> في أول مرة)."},{"en":"Paste the link of a ClickUp list, folder, space or task and tap <b>Import</b>.","ar":"الزق لينك ليستة أو فولدر أو space أو مهمة في ClickUp ودوس <b>استيراد</b>."},{"en":"The project keeps updating from ClickUp.","ar":"المشروع بيفضل يتحدّث من ClickUp."}]},{"c":"project","q":{"en":"How do I move a project to another phone?","ar":"أنقل مشروع لموبايل تاني إزاي؟"},
+"k":"export project file share تصدير ملف مشروع مشاركة","s":[{"en":"Open <b>Project › Export</b> and save the <b>Project file</b>.","ar":"افتح <b>المشروع › تصدير</b> واحفظ <b>ملف المشروع</b>."},{"en":"Send it to the other phone.","ar":"ابعته للموبايل التاني."},{"en":"There, open <b>Settings › Restore / import</b> and choose the file.","ar":"هناك، افتح <b>الإعدادات › استرجاع / استيراد</b> واختار الملف."}]},{"c":"settings","q":{"en":"How do I back up all my projects?","ar":"أعمل نسخة احتياطية من كل مشاريعي إزاي؟"},
+"k":"backup drive restore نسخة drive استرجاع","s":[{"en":"Open <b>Settings</b>.","ar":"افتح <b>الإعدادات</b>."},{"en":"Tap <b>Connect Google Drive</b>: all projects are backed up every day to a \"Planner Backups\" folder.","ar":"دوس <b>اربط Google Drive</b>: كل المشاريع بتتنسخ كل يوم في فولدر \"Planner Backups\"."},{"en":"Or tap <b>Back up</b> to save a file.","ar":"أو دوس <b>نسخة احتياطية</b> عشان تحفظ ملف."}]},{"c":"settings","q":{"en":"How do I get reminders for tasks?","ar":"تجيلي تذكيرات بالمهام إزاي؟"},
+"k":"reminder notification تذكير إشعار","s":[{"en":"Open <b>Settings › Reminders</b>.","ar":"افتح <b>الإعدادات › التذكيرات</b>."},{"en":"Turn on <b>Remind me of tasks starting or due</b> and choose the time.","ar":"شغّل <b>فكّرني بالمهام اللي بتبدأ أو ميعادها</b> واختار الوقت."},{"en":"Tap <b>Send a test notification</b> to check.","ar":"دوس <b>ابعت إشعار تجربة</b> عشان تتأكد."}]},{"c":"","q":{"en":"How do I move between pages?","ar":"أنقل بين الصفحات إزاي؟"},
+"k":"swipe navigate سحب تنقل","s":[{"en":"Tap a page on the bottom bar, or swipe the screen left or right.","ar":"دوس على صفحة في الشريط اللي تحت، أو اسحب الشاشة يمين أو شمال."},{"en":"The round house button at the top takes you Home.","ar":"زرار البيت المدوّر فوق بيرجّعك للرئيسية."},{"en":"Pages that do not fit on the bar are in <b>More</b>.","ar":"الصفحات اللي مش واخدة مكان في الشريط موجودة في <b>المزيد</b>."}]}]};
 Object.assign(window.MKCFG,{
  home:()=>{if(__app.view()==='home')return false;__app.go('home');return true},
  help:{name:'Planner',at:'#mkxSearch',
